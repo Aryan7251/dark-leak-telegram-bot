@@ -24,7 +24,12 @@ STARS_PRICE_STR = os.getenv("STARS_PRICE", "50").strip()
 PORT = int(os.getenv("PORT", "8080"))
 
 try:
-    CHANNEL_ID = int(CHANNEL_ID_STR)
+    raw_id = int(CHANNEL_ID_STR)
+    # Telegram Channels/Supergroups start with -100
+    if raw_id > 0:
+        CHANNEL_ID = -int(f"100{raw_id}") if not str(raw_id).startswith("100") else -raw_id
+    else:
+        CHANNEL_ID = raw_id
 except ValueError:
     CHANNEL_ID = 0
 
