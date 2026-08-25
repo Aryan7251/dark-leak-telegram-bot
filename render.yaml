@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: dark-leak-telegram-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    plan: free
+    envVars:
+      - key: BOT_TOKEN
+        value: 8900273779:AAG28uTrUTb9Sl6WoaXP3OlWsDIPdxYjo8k
+      - key: CHANNEL_ID
+        value: "-1007758398544"
+      - key: STARS_PRICE
+        value: "50"
+      - key: PORT
+        value: "8080"
